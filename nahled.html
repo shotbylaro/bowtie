@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!-- Zdroj obrázků invite/cz.png a invite/en.png (1200×630, texty za #, oddělené |; i invite/ru.png). Vykreslí je headless Chrome, na web se tenhle soubor nedává. -->
+<meta charset="utf-8">
+<style>body { margin:0; } text { font:700 64px -apple-system, system-ui, sans-serif; letter-spacing:-.03em; } #pod { font-size:30px; font-weight:600; letter-spacing:0; }</style>
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" stroke="#4a1535" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" style="display:block">
+  <rect width="1200" height="630" fill="#f8dbe5" stroke="none"/>
+  <g fill="#ff7fab" stroke="none">
+    <path id="s" d="M0 24C-20 9-28-1-28-12a14 14 0 0 1 28-6 14 14 0 0 1 28 6C28-1 20 9 0 24Z" transform="translate(300 170) rotate(-16)"/>
+    <use href="#s" transform="translate(620 -40) scale(.7)"/><use href="#s" transform="translate(1160 190) rotate(30) scale(.9)"/><use href="#s" transform="translate(90 220) scale(.55)"/>
+  </g>
+  <path d="M362 296 582 128q18-14 36 0L838 296Z" fill="#ff9dbd"/>
+  <g transform="translate(444 34) scale(2.6)" stroke-width="4">
+    <path d="M60 22C74 44 104 58 104 86a44 36 0 0 1-88 0C16 58 46 44 60 22Z" fill="#fff"/>
+    <ellipse cx="33" cy="92" rx="8" ry="5" fill="#ff9dbd" stroke="none"/><ellipse cx="87" cy="92" rx="8" ry="5" fill="#ff9dbd" stroke="none"/>
+    <path d="M60 24C48 8 32 8 34 22s18 12 26 2C72 8 88 8 86 22s-18 12-26 2Z" fill="#ff7fab"/><circle cx="60" cy="24" r="6" fill="#ffc53d"/>
+    <path d="M44 80v3M76 80v3" stroke-width="8"/><path d="M52 92q8 8 16 0"/>
+  </g>
+  <path d="M362 296 582 398q18 8 36 0L838 296V462a28 28 0 0 1-28 28H390a28 28 0 0 1-28-28Z" fill="#fff"/>
+  <path d="M372 480 520 372M828 480 680 372"/>
+  <path d="M600 436C578 419 570 408 570 396a15 15 0 0 1 30-6 15 15 0 0 1 30 6C630 408 622 419 600 436Z" fill="#c2185b" stroke="none"/>
+  <text x="600" y="556" text-anchor="middle" fill="#4a1535" stroke="none"></text>
+  <text id="pod" x="600" y="602" text-anchor="middle" fill="#4a1535" stroke="none"></text>
+</svg>
+<script>const t = document.querySelectorAll("text"); decodeURIComponent(location.hash.slice(1)).split("|").forEach((x, i) => t[i].textContent = x);</script>
