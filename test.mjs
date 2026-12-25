@@ -162,6 +162,10 @@ assert.deepEqual(Z(3, false)[1][1], [['2026-11-29 – 2026-12-03', '5 dní; stř
 assert.ok(z3.includes('2026-11-15 (špinění)') && z3.includes('["křeče","2 dny"]') && !/tajné|nechrán|akné|těhotensk|2026-03/.test(z3));
 assert.ok(JSON.stringify(Z(3, true)).includes('Pozitivní těhotenský test') && JSON.stringify(Z(12, false)).includes('akné'));
 assert.deepEqual(zprava({ obdobi: [], dny: {} }, odhad([], D26), D26, 6, true, naIso), []);
+// vlastní období od–do a části, které se musí zapnout
+const Zv = JSON.stringify(zprava({ obdobi: Zo, dny: Zd }, odhad(Zo, D26), D26, [c('2026-11-01'), c('2026-11-20')], true, naIso, true));
+assert.ok(Zv.includes('tajné') && Zv.includes('nechráněný') && Zv.includes('2026-11-01 – 2026-11-05') && !Zv.includes('2026-11-29 –') && !Zv.includes('2026-11-30'));
+assert.ok(!JSON.stringify(zprava({ obdobi: Zo, dny: Zd }, odhad(Zo, D26), D26, 6, false, naIso, true)).includes('nechráněný'));
 // údaje pro doktora: přežijí uložení, cizí hodnoty ne, intimní řádky jen se zapnutými intimními zápisy
 const sDoktorem = { obdobi: [], dny: {}, doktor: { prvni: 12, leky: 'ibuprofen', tehotenstvi: 'žádné' } };
 assert.deepEqual(nacti(uloz(sDoktorem)), sDoktorem);
