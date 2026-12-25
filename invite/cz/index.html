@@ -20,16 +20,19 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../ikona.png">
 <style>
-/* video v menším okně s rámečkem na ztmaveném pozadí */
-html, body { margin:0; height:100%; background:#4a1535; font-family:-apple-system, system-ui, sans-serif; }
-body { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; overflow:hidden; background:radial-gradient(circle at 50% 40%, #7a1f52, #2a0c1f 75%); }
-video { width:min(80vw, calc(68vh * 9 / 16)); aspect-ratio:9/16; object-fit:cover; background:#4a1535; border:3px solid #ff9dbd; outline:6px solid rgba(255,157,189,.25); border-radius:26px; box-shadow:0 30px 80px rgba(0,0,0,.55); }
+/* Jedna plná barva až do krajů: Safari jí obarví i horní a dolní lištu, takže nikde není vidět hrana.
+   Žádný přechod ani position:fixed přes celou stránku, to by hranu vrátilo. */
+html, body { margin:0; height:100%; background:#2a0c1f; font-family:-apple-system, system-ui, sans-serif; }
+html, body { transition:background-color .8s; }
+body { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; overflow:hidden; }
+body > * { transition:opacity .8s; }
+video { width:min(80vw, calc(68vh * 9 / 16)); aspect-ratio:9/16; object-fit:cover; background:#4a1535; border:3px solid #ff9dbd; outline:6px solid rgba(255,157,189,.25); border-radius:26px; box-shadow:0 20px 50px rgba(0,0,0,.45); }
 button, a { border:0; border-radius:99px; padding:13px 26px; background:#fff; color:#4a1535; font:700 17px -apple-system, system-ui, sans-serif; text-decoration:none; }
 [hidden] { display:none; }
 /* na konci se všechno rozplyne do barvy appky */
-body::after { content:""; position:fixed; inset:0; background:#fbedf2; opacity:0; pointer-events:none; transition:opacity .8s; }
-@media (prefers-color-scheme: dark) { body::after { background:#1b1117; } }
-.mizi body::after { opacity:1; }
+.mizi, .mizi body { background:#fbedf2; }
+@media (prefers-color-scheme: dark) { .mizi, .mizi body { background:#1b1117; } }
+.mizi body > * { opacity:0; }
 </style>
 </head>
 <body>

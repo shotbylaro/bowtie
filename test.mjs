@@ -76,9 +76,9 @@ const ua = (userAgent, standalone, maxTouchPoints = 0, zPlochy = false) => navod
 const chromeA = 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36', safari = 'Version/26.0 Mobile/15E148 Safari/604.1';
 assert.deepEqual([ua('iPhone ' + safari, false), ua('iPhone ' + safari.replace('26', '18'), false), ua('iPhone Instagram 400', false), ua('iPhone CriOS/140 Safari/604.1', false), ua('iPhone', true), ua('Macintosh ' + safari, false, 5), ua('Macintosh ' + safari)], ['novy', 'stary', 'jiny', 'jiny', null, 'safari', null]);
 assert.deepEqual([ua(chromeA), ua('Mozilla/5.0 (Android 15; Mobile; rv:140.0) Firefox/140.0'), ua(chromeA.replace('Chrome', 'SamsungBrowser/28.0 Chrome')), ua(chromeA.replace('; K', '; K; wv')), ua(chromeA + ' Instagram 400'), ua(chromeA, undefined, 5, true)], ['android', 'android', 'samsung', 'vAppce', 'vAppce', null]);
-{ // každý návod má v HTML svoje kroky a ikony z manifestu existují
+{ // každý návod má v HTML svoje kroky (starší Safari ukazuje ten nejnovější) a ikony z manifestu existují
   const kroky = [...html.matchAll(/<li data-navod="([^"]+)"/g)].flatMap(m => m[1].split(' '));
-  for (const [n, pocet] of [['safari', 3], ['novy', 4], ['stary', 3], ['jiny', 4], ['android', 3], ['samsung', 3], ['vAppce', 2]]) assert.equal(kroky.filter(k => k === n).length, pocet, n);
+  for (const [n, pocet] of [['safari', 3], ['novy', 4], ['stary', 0], ['jiny', 4], ['android', 3], ['samsung', 3], ['vAppce', 2]]) assert.equal(kroky.filter(k => k === n).length, pocet, n);
   for (const i of JSON.parse(readFileSync(new URL('manifest.webmanifest', import.meta.url), 'utf8')).icons) assert.ok(existsSync(new URL(i.src, import.meta.url)), i.src);
 }
 
