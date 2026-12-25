@@ -7,9 +7,9 @@ const [slozka, nahled] = process.argv.slice(2), FPS = nahled ? 1 : 30;
 const kod = fs.readFileSync(new URL("index.html", import.meta.url), "utf8").match(/<script id="animace">(.*?)<\/script>/s)[1];
 const EN = { "Sdílet": "Share", "Přidat na plochu": "Add to Home Screen", "Přidat": "Add", "Otevřít jako webovou aplikaci": "Open as Web App" };
 const TEXTY = {
-  cz: { novy: ["Když dole vidíš tři tečky", "Klepni na ••• dole", "Vyber Sdílet", "Posuň dolů a dej Přidat na plochu", "Klepni na Přidat a máš hotovo"],
+  cz: { novy: ["Když máš novější iPhone", "Podrž prst na adrese dole", "Vyber Sdílet", "Posuň dolů a dej Přidat na plochu", "Klepni na Přidat a máš hotovo"],
     stary: ["Když dole vidíš čtvereček se šipkou", "Klepni dole na Sdílet", "Posuň dolů a dej Přidat na plochu", "Klepni na Přidat a máš hotovo"], nadpis: "Bowtie na plochu" },
-  en: { novy: ["If you see three dots", "Tap ••• at the bottom", "Choose Share", "Scroll to Add to Home Screen", "Tap Add and you’re done"],
+  en: { novy: ["If you have a newer iPhone", "Press and hold the address", "Choose Share", "Scroll to Add to Home Screen", "Tap Add and you’re done"],
     stary: ["If you see a square with an arrow", "Tap Share at the bottom", "Scroll to Add to Home Screen", "Tap Add and you’re done"], nadpis: "Bowtie on your Home Screen" },
 };
 const stranka = (j, v) => `<!DOCTYPE html><meta charset="utf-8"><style>

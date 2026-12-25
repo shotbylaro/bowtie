@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#4a1535">
+<meta name="theme-color" content="#2a0c1f">
 <meta name="robots" content="noindex">
 <title>Kdy to zas přijde? Bowtie má tip 🎀</title>
 <meta name="description" content="Tvůj cyklus na pár klepnutí. Zdarma, bez reklam, bez účtu. A co si zapíšeš, zůstane jen u tebe.">
@@ -20,19 +20,20 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../ikona.png">
 <style>
+/* video v menším okně s rámečkem na ztmaveném pozadí */
 html, body { margin:0; height:100%; background:#4a1535; font-family:-apple-system, system-ui, sans-serif; }
-video { position:fixed; inset:0; width:100%; height:100%; object-fit:cover; transition:opacity .8s; }
-/* na konci se video rozplyne do barvy appky */
-html, body { transition:background-color .8s; }
-.mizi video, .mizi button { opacity:0; }
-.mizi, .mizi body { background:#fbedf2; }
-@media (prefers-color-scheme: dark) { .mizi, .mizi body { background:#1b1117; } }
-button, a { position:fixed; left:50%; transform:translateX(-50%); bottom:calc(24px + env(safe-area-inset-bottom)); border:0; border-radius:99px; padding:14px 26px; background:#fff; color:#4a1535; font:700 17px -apple-system, system-ui, sans-serif; text-decoration:none; white-space:nowrap; }
+body { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; overflow:hidden; background:radial-gradient(circle at 50% 40%, #7a1f52, #2a0c1f 75%); }
+video { width:min(80vw, calc(68vh * 9 / 16)); aspect-ratio:9/16; object-fit:cover; background:#4a1535; border:3px solid #ff9dbd; outline:6px solid rgba(255,157,189,.25); border-radius:26px; box-shadow:0 30px 80px rgba(0,0,0,.55); }
+button, a { border:0; border-radius:99px; padding:13px 26px; background:#fff; color:#4a1535; font:700 17px -apple-system, system-ui, sans-serif; text-decoration:none; }
 [hidden] { display:none; }
+/* na konci se všechno rozplyne do barvy appky */
+body::after { content:""; position:fixed; inset:0; background:#fbedf2; opacity:0; pointer-events:none; transition:opacity .8s; }
+@media (prefers-color-scheme: dark) { body::after { background:#1b1117; } }
+.mizi body::after { opacity:1; }
 </style>
 </head>
 <body>
-<video id="v" src="video.mp4?2" muted autoplay playsinline preload="auto" disablepictureinpicture></video>
+<video id="v" src="video.mp4?3" muted autoplay playsinline preload="auto" disablepictureinpicture></video>
 <button type="button" id="zvuk">Zapnout zvuk 🔊</button>
 <a id="dal" href="../../?lang=cs" hidden>Otevřít Bowtie</a>
 <script>
