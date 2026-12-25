@@ -50,6 +50,7 @@
   .btn.tichy { background:var(--jemna); color:var(--ink); }
   .btn.pryc { background:none; color:var(--akcent); }
   #stav .btn.tichy { background:var(--tl); }
+  #stav:has(#planBRadek:not([hidden])) #doplnit { display:none; } /* na Dnes se vejde jen jedno, nouzová má přednost */
 
   .stranka { padding:max(20px, calc(env(safe-area-inset-top) + 12px)) 16px 0; }
   .stranka > h2 { font-size:28px; line-height:1.1; font-weight:700; letter-spacing:-.02em; margin:8px 0 16px; }
@@ -1609,7 +1610,7 @@ const uloz = d => JSON.stringify({ obdobi: d.obdobi.map(x => ({ od: naIso(x.od),
 const $ = id => document.getElementById(id), KLIC = "kolem-v1";
 const LOCALE = { cs: "cs-CZ", en: "en-GB", ru: "ru-RU", mk: "mk-MK" };
 // některé prohlížeče (Chrome) makedonské názvy neznají a psaly by je anglicky
-const MK_NAZVY = { January: "јануари", February: "февруари", March: "март", April: "април", May: "мај", June: "јуни", July: "јули", August: "август", September: "септември", October: "октомври", November: "ноември", December: "декември", Monday: "понеделник", Tuesday: "вторник", Wednesday: "среда", Thursday: "четврток", Friday: "петок", Saturday: "сабота", Sunday: "недела" };
+const MK_NAZVY = { January: "јануари", February: "февруари", March: "март", April: "април", May: "мај", June: "јуни", July: "јули", August: "август", September: "септември", October: "октомври", November: "ноември", December: "декември", Monday: "понеделник", Tuesday: "вторник", Wednesday: "среда", Thursday: "четврток", Friday: "петок", Saturday: "сабота", Sunday: "недела", Mon: "пон", Tue: "вто", Wed: "сре", Thu: "чет", Fri: "пет", Sat: "саб", Sun: "нед" };
 const datum = (n, volby) => {
   const d = new Date(n * 864e5), o = { timeZone: "UTC", ...volby };
   if (jazyk !== "mk" || Intl.DateTimeFormat.supportedLocalesOf("mk-MK").length) return d.toLocaleDateString(LOCALE[jazyk], o);
@@ -2298,7 +2299,7 @@ function nastavJazyk(j) {
   for (const [zapis, cesky, cele] of TEXTY) zapis(cele.replace(cesky, () => tr(cesky)));
   for (const b of document.querySelectorAll("[data-jazyk]")) b.setAttribute("aria-pressed", b.dataset.jazyk === j);
   const jiny = { ru: "Русский", mk: "Македонски" }[j];
-  for (const b of document.querySelectorAll("[data-jine]")) { b.setAttribute("aria-pressed", !!jiny); if (jiny) b.textContent = jiny; }
+  for (const b of document.querySelectorAll("[data-jine]")) { b.setAttribute("aria-pressed", !!jiny); b.textContent = jiny ?? tr("Jiné jazyky"); }
   $("uvod").dispatchEvent(new Event("input")); // popisek tlačítka dole
   $("pripominkaGoogle").href = google(mojePripominka());
   vykresli(); vykresliZamek();
