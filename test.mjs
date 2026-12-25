@@ -223,6 +223,12 @@ await assert.rejects(precti(zamceny), /zamčený heslem/);
 await assert.rejects(precti(new File(['nic'], 'x.zip')), /nejde otevřít/);
 await assert.rejects(precti(new File(['nic'], 'x.json')), SyntaxError);
 
+// silné krvácení, vliv na den a lék: zálohou projdou a v souhrnu mají počet i data
+const sVlivem = { obdobi: starty, dny: { [naIso(posl + 1)]: { p: ['sraženiny', 'nešla jsem do školy nebo práce'], t: '', lek: 'nepomohl' } } };
+assert.deepEqual(nacti(uloz(sVlivem)), sVlivem);
+const zVliv = JSON.stringify(zprava(sVlivem, odhad(starty, posl + 10), posl + 10, 6, false, naIso));
+assert.ok(zVliv.includes(`["sraženiny","1 den: ${naIso(posl + 1)}"]`) && zVliv.includes('lék na bolest nepomohl') && !zVliv.includes('Příznaky podle počtu dní'));
+
 // angličtina: každý text ze stránky, z tr("…") i z nabídek má překlad se stejnými {0}
 const telo = html.slice(html.indexOf('<body>'), html.indexOf('<script id="animace">')), stejne = new Set(['Safari', 'Flo', 'Clue', 'sex', 'Čeština', 'English', 'Русский', 'CZ6101000001239196100257', 'KOMBCZPPXXX']);
 const zeStranky = [...telo.matchAll(/>([^<]+)</g), ...telo.matchAll(/(?:aria-label|data-tlacitko)="([^"]+)"/g)].map(m => m[1].trim());
