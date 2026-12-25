@@ -18,8 +18,30 @@
 <meta property="og:locale" content="cs_CZ">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../ikona.png">
-<style>body { background:#f8dbe5; } a { color:#4a1535; font:700 20px -apple-system, system-ui, sans-serif; }</style>
-<script>location.replace("../../?lang=cs");</script>
+<style>
+html, body { margin:0; height:100%; background:#4a1535; font-family:-apple-system, system-ui, sans-serif; }
+video { width:100%; height:100%; object-fit:contain; }
+button, a { position:fixed; left:50%; transform:translateX(-50%); bottom:calc(24px + env(safe-area-inset-bottom)); border:0; border-radius:99px; padding:14px 26px; background:#fff; color:#4a1535; font:700 17px -apple-system, system-ui, sans-serif; text-decoration:none; white-space:nowrap; }
+[hidden] { display:none; }
+</style>
 </head>
-<body><a href="../../?lang=cs">Otevřít Bowtie</a></body>
+<body>
+<video id="v" src="video.mp4" muted autoplay playsinline preload="auto" disablepictureinpicture></video>
+<button type="button" id="zvuk">Zapnout zvuk 🔊</button>
+<a id="dal" href="../../?lang=cs" hidden>Otevřít Bowtie</a>
+<script>
+// pozvánka: nejdřív video (bez přeskočení), pak appka
+const dal = () => location.replace("../../?lang=cs");
+const konec = () => { zvuk.hidden = true; document.getElementById("dal").hidden = false; };
+v.onended = dal;
+v.onerror = dal;
+// úsporný režim nepustí video samo, pak ho spustí klepnutí
+v.play().catch(() => { zvuk.textContent = "Přehrát ▶"; });
+zvuk.onclick = () => { v.muted = false; v.play().then(() => { zvuk.hidden = true; }).catch(konec); };
+// když se video nerozjede (pomalá síť), nikdo nesmí zůstat viset
+let cas = setTimeout(konec, 8000);
+v.onplaying = () => clearTimeout(cas);
+</script>
+<noscript><a href="../../?lang=cs">Otevřít Bowtie</a></noscript>
+</body>
 </html>
