@@ -82,6 +82,8 @@ assert.deepEqual([ua(chromeA), ua('Mozilla/5.0 (Android 15; Mobile; rv:140.0) Fi
   for (const i of JSON.parse(readFileSync(new URL('manifest.webmanifest', import.meta.url), 'utf8')).icons) assert.ok(existsSync(new URL(i.src, import.meta.url)), i.src);
 }
 
+assert.deepEqual(nacti(JSON.stringify({ obdobi: [], dny: { '2026-12-01': { p: [], t: '', prasek: ['vecer', 'x', 'rano'] } } })).dny['2026-12-01'].prasek, ['rano', 'vecer']);
+
 // nouzová antikoncepce: 72 a 120 hodin od sexu, bez času od půlnoci
 const H = 36e5, t0 = new Date('2026-12-20T22:00').getTime(), nech = x => ({ p: [], t: '', sex: 'nechráněný', ...x });
 let pb = planB({ '2026-12-20': nech({ cas: '22:00' }) }, t0 + H);
