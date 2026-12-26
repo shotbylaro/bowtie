@@ -258,6 +258,10 @@ for (const jm of ['DE', 'PL', 'SK']) {
 prepni('de'); assert.deepEqual([1, 3].map(dnu), ['Tag', 'Tage']);
 prepni('pl'); assert.deepEqual([1, 3].map(dnu), ['dzień', 'dni']);
 prepni('sk'); assert.deepEqual([1, 3, 5].map(dnu), ['deň', 'dni', 'dní']);
+// překlep v závorkách by rozbil celou appku
+for (const [, js] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) new Function(js);
+// okénko s novinkami musí patřit k vydávané verzi
+assert.equal(html.match(/id="novinky" data-verze="([\d.]+)"/)[1], html.match(/const VERZE = \{ cislo: "([\d.]+)"/)[1], 'doplň novinky k nové verzi');
 // účet v appce musí mít platný IBAN (mod 97) a sedět s číslem 123-9196100257/0100
 const iban = 'CZ6101000001239196100257';
 assert.equal(BigInt([...iban.slice(4) + iban.slice(0, 4)].map(c => parseInt(c, 36)).join('')) % 97n, 1n);

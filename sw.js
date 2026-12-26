@@ -8,3 +8,8 @@ addEventListener("fetch", e => {
     return r;
   }).catch(async () => (await caches.match(e.request, { ignoreSearch: true })) || Response.error()));
 });
+// appka se ptá, jaká verze je na webu (sama se ptát nesmí, má zakázaná spojení)
+addEventListener("message", e => {
+  if (e.data !== "verze") return;
+  e.waitUntil(fetch("./", { cache: "no-store" }).then(r => r.text()).then(t => e.source.postMessage({ verze: /const VERZE = \{ cislo: "([\d.]+)"/.exec(t)?.[1] })).catch(() => {}));
+});
