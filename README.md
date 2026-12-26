@@ -2,7 +2,7 @@
 
 Kalendář cyklu v prohlížeči. Zápisy zůstávají jen v telefonu, bez účtu. Nic se nikam neposílá. Funguje i bez internetu (`sw.js`).
 
-Appka: https://projekty.shotbylaro.eu/bowtie/
+Appka: https://bowtie.shotbylaro.eu/
 
 Test: `node test.mjs`
 
