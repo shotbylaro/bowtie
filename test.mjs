@@ -260,6 +260,9 @@ prepni('pl'); assert.deepEqual([1, 3].map(dnu), ['dzień', 'dni']);
 prepni('sk'); assert.deepEqual([1, 3, 5].map(dnu), ['deň', 'dni', 'dní']);
 // překlep v závorkách by rozbil celou appku
 for (const [, js] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) new Function(js);
+// dvojí id už jednou vyprázdnilo roční kalendář
+const idcka = [...html.matchAll(/<[a-z][^<>`$]*\sid="([A-Za-z0-9_]+)"/g)].map(x => x[1]);
+assert.deepEqual(idcka.filter((x, i) => idcka.indexOf(x) !== i), [], 'dvojí id');
 // okénko s novinkami musí patřit k vydávané verzi
 assert.equal(html.match(/id="novinky" data-verze="([\d.]+)"/)[1], html.match(/const VERZE = \{ cislo: "([\d.]+)"/)[1], 'doplň novinky k nové verzi');
 // účet v appce musí mít platný IBAN (mod 97) a sedět s číslem 123-9196100257/0100
