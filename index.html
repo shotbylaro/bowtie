@@ -359,7 +359,7 @@ textarea.cas { width: 100%; box-sizing: border-box; resize: vertical; font: inhe
   @media (prefers-reduced-motion:no-preference) { #sVice #podporit { animation:tluk 1.8s ease-in-out infinite; } }
   @keyframes tluk { 0%, 70%, 100% { transform:scale(1); } 80% { transform:scale(1.045); } 90% { transform:scale(.99); } }
   #stav { position:relative; }
-  #ig { position:absolute; top:max(6px, env(safe-area-inset-top)); right:10px; display:grid; place-items:center; width:40px; height:40px; border-radius:50%; background:var(--jemna); color:var(--akcent); }
+  #ig { flex:none; display:grid; place-items:center; width:40px; height:40px; margin-top:0; border-radius:50%; background:var(--jemna); color:var(--akcent); }
   #sVice > #doporucit { width:100%; min-height:54px; margin-top:12px; font-size:19px; }
   /* kalendář: větší značky, legenda ve dvou sloupcích */
   .sit button { height:60px; padding-bottom:18px; font-size:17px; }
@@ -457,6 +457,9 @@ textarea.cas { width: 100%; box-sizing: border-box; resize: vertical; font: inhe
   .blok > h3:first-child, .blok > div:first-child > h3:first-child { margin-top:0; }
   .blok > :last-child { margin-bottom:0; }
   .blok h3 { font-size:19px; font-weight:800; }
+  @media (max-height:700px) { #ig { width:32px; height:32px; margin-top:2px; } #ig svg { width:20px; height:20px; } }
+  @media (min-height:821px) and (max-height:940px) { #stav:not(:has(> #prasky:not([hidden]))) .karta #kapka { height:15dvh; } }
+  #stav { padding-bottom:10px; }
   /* přístupnost */
   :root[data-velke] #oblouk, :root[data-velke] #stav .soukromi { display:none; }
   :root[data-velke] #kapka { height:clamp(56px, 13dvh, 120px); }
@@ -510,7 +513,6 @@ textarea.cas { width: 100%; box-sizing: border-box; resize: vertical; font: inhe
 <main>
 <section id="sDnes">
 <header id="stav">
-  <a id="ig" href="https://www.instagram.com/bowtie.app/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @bowtie.app"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg></a>
   <p id="dnesDatum"></p>
   <div class="karta">
   <svg id="oblouk" viewBox="0 0 300 160" aria-hidden="true"></svg>
@@ -537,6 +539,7 @@ textarea.cas { width: 100%; box-sizing: border-box; resize: vertical; font: inhe
     <button type="button" class="btn tichy" id="zapsat"></button>
   </div>
   <p class="soukromi">Tahle appka neukládá tvoje údaje na žádný cloud ani server, jsou jen v tomhle telefonu. Zálohu na iCloud si můžeš uložit jen ty sama.</p>
+  <a id="ig" href="https://www.instagram.com/bowtie.app/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @bowtie.app"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg></a>
 </header>
 </section>
 
