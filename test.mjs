@@ -234,7 +234,7 @@ const zVliv = JSON.stringify(zprava(sVlivem, odhad(starty, posl + 10), posl + 10
 assert.ok(zVliv.includes(`["sraženiny","1 den: ${naIso(posl + 1)}"]`) && zVliv.includes('lék na bolest nepomohl') && !zVliv.includes('Příznaky podle počtu dní'));
 
 // angličtina: každý text ze stránky, z tr("…") i z nabídek má překlad se stejnými {0}
-const telo = html.slice(html.indexOf('<body>'), html.indexOf('<script id="animace">')), stejne = new Set(['Safari', 'Flo', 'Clue', 'sex', 'Čeština', 'English', 'Русский', 'Македонски', 'CZ6101000001239196100257', 'KOMBCZPPXXX']);
+const telo = html.slice(html.indexOf('<body>'), html.indexOf('<script id="animace">')), stejne = new Set(['Safari', 'Flo', 'Clue', 'sex', 'Čeština', 'English', 'Русский', 'Македонски', 'Deutsch', 'Polski', 'Slovenčina', 'CZ6101000001239196100257', 'KOMBCZPPXXX']);
 const zeStranky = [...telo.matchAll(/>([^<]+)</g), ...telo.matchAll(/(?:aria-label|data-tlacitko)="([^"]+)"/g)].map(m => m[1].trim());
 const zKodu = [...html.matchAll(/\btr\(([^)]*?"[^)]*)/g)].flatMap(m => [...m[1].matchAll(/"([^"]+)"/g)].map(x => x[1])).filter(t => !['short', 'long', 'numeric', ', '].includes(t));
 assert.ok(zeStranky.length > 100 && zKodu.length > 80);
@@ -251,6 +251,13 @@ for (const [k, v] of Object.entries(EN)) { assert.ok(MK[k], `chybí makedonský 
 prepni('mk');
 assert.deepEqual([1, 3, 11, 21].map(dnu), ['ден', 'дена', 'дена', 'ден']);
 assert.equal(vychoziJazyk('mk', 'cs-CZ', true), 'mk');
+for (const jm of ['DE', 'PL', 'SK']) {
+  const d = new Function('return ' + html.match(new RegExp(`const ${jm} = (\\{.*\\});\\n`))[1])();
+  for (const [k, v] of Object.entries(EN)) { assert.ok(d[k], `chybí překlad ${jm}: ${k}`); assert.deepEqual((d[k].match(/\{\d\}/g) ?? []).sort(), (v.match(/\{\d\}/g) ?? []).sort(), k); }
+}
+prepni('de'); assert.deepEqual([1, 3].map(dnu), ['Tag', 'Tage']);
+prepni('pl'); assert.deepEqual([1, 3].map(dnu), ['dzień', 'dni']);
+prepni('sk'); assert.deepEqual([1, 3, 5].map(dnu), ['deň', 'dni', 'dní']);
 // účet v appce musí mít platný IBAN (mod 97) a sedět s číslem 123-9196100257/0100
 const iban = 'CZ6101000001239196100257';
 assert.equal(BigInt([...iban.slice(4) + iban.slice(0, 4)].map(c => parseInt(c, 36)).join('')) % 97n, 1n);
@@ -262,7 +269,7 @@ assert.deepEqual([dnu(1), dnu(3), tr('Za {0} {1}', 3, dnu(3)), tr(undefined), zb
 assert.deepEqual(nacti(uloz(s)), s); // uložené hodnoty zůstávají české i v angličtině
 assert.throws(() => nacti('{}'), /not a Bowtie backup/);
 prepni('cs');
-assert.deepEqual([vychoziJazyk('en', 'cs-CZ', true), vychoziJazyk(null, 'en-US', true), vychoziJazyk(null, 'en-US', false), vychoziJazyk(null, 'sk', false), vychoziJazyk('x', undefined, false)], ['en', 'cs', 'en', 'cs', 'cs']);
+assert.deepEqual([vychoziJazyk('en', 'cs-CZ', true), vychoziJazyk(null, 'en-US', true), vychoziJazyk(null, 'en-US', false), vychoziJazyk(null, 'sk', false), vychoziJazyk('x', undefined, false)], ['en', 'cs', 'en', 'sk', 'cs']);
 
 // historie cyklů a co se v dnešní fázi opakuje
 {
